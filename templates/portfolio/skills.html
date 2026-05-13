@@ -40,38 +40,29 @@
             {% endfor %}
 
         {% else %}
-            <!-- Default display when no skills are in database yet -->
-            {% with ai_skills="Python,OpenAI API,LangChain,scikit-learn,Hugging Face,Prompt Engineering,n8n,Google AI Studio" %}
             <div class="mb-5">
                 <h3 style="font-family:'Space Mono',monospace;font-size:0.85rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;">AI / ML Tools</h3>
                 <div class="row g-3">
-                    {% for name in "Python,OpenAI API,LangChain,scikit-learn,Hugging Face,n8n,Google AI Studio,Prompt Engineering"|split:"," %}
-                    <div class="col-md-6 col-lg-4">
-                        <div class="detail-section" style="padding:1.25rem 1.5rem;">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <span style="font-weight:600;font-size:0.95rem;">{{ name }}</span>
-                                <span style="font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--accent);">—</span>
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
+                    <div class="col-md-6 col-lg-4"><div class="detail-section" style="padding:1.25rem 1.5rem;"><span style="font-weight:600;font-size:0.95rem;">Python</span></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="detail-section" style="padding:1.25rem 1.5rem;"><span style="font-weight:600;font-size:0.95rem;">OpenAI API</span></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="detail-section" style="padding:1.25rem 1.5rem;"><span style="font-weight:600;font-size:0.95rem;">LangChain</span></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="detail-section" style="padding:1.25rem 1.5rem;"><span style="font-weight:600;font-size:0.95rem;">scikit-learn</span></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="detail-section" style="padding:1.25rem 1.5rem;"><span style="font-weight:600;font-size:0.95rem;">n8n</span></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="detail-section" style="padding:1.25rem 1.5rem;"><span style="font-weight:600;font-size:0.95rem;">Google AI Studio</span></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="detail-section" style="padding:1.25rem 1.5rem;"><span style="font-weight:600;font-size:0.95rem;">Prompt Engineering</span></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="detail-section" style="padding:1.25rem 1.5rem;"><span style="font-weight:600;font-size:0.95rem;">Hugging Face</span></div></div>
                 </div>
             </div>
-            {% endwith %}
 
             <div class="mb-5">
-                <h3 style="font-family:'Space Mono',monospace;font-size:0.85rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;">Frameworks & Web</h3>
+                <h3 style="font-family:'Space Mono',monospace;font-size:0.85rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;">Frameworks &amp; Web</h3>
                 <div class="row g-3">
-                    {% for name in "Django,Bootstrap,HTML/CSS,REST APIs,SQLite,PostgreSQL"|split:"," %}
-                    <div class="col-md-6 col-lg-4">
-                        <div class="detail-section" style="padding:1.25rem 1.5rem;">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <span style="font-weight:600;font-size:0.95rem;">{{ name }}</span>
-                                <span style="font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--accent);">—</span>
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
+                    <div class="col-md-6 col-lg-4"><div class="detail-section" style="padding:1.25rem 1.5rem;"><span style="font-weight:600;font-size:0.95rem;">Django</span></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="detail-section" style="padding:1.25rem 1.5rem;"><span style="font-weight:600;font-size:0.95rem;">Bootstrap</span></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="detail-section" style="padding:1.25rem 1.5rem;"><span style="font-weight:600;font-size:0.95rem;">HTML / CSS</span></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="detail-section" style="padding:1.25rem 1.5rem;"><span style="font-weight:600;font-size:0.95rem;">REST APIs</span></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="detail-section" style="padding:1.25rem 1.5rem;"><span style="font-weight:600;font-size:0.95rem;">SQLite</span></div></div>
+                    <div class="col-md-6 col-lg-4"><div class="detail-section" style="padding:1.25rem 1.5rem;"><span style="font-weight:600;font-size:0.95rem;">PostgreSQL</span></div></div>
                 </div>
             </div>
 

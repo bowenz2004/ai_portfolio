@@ -142,9 +142,15 @@
             {% for skill in skills %}
                 <span class="tag {% if forloop.counter|divisibleby:3 %}tag-purple{% endif %}">{{ skill.name }}</span>
             {% empty %}
-                {% for tool in "Python,Django,LangChain,OpenAI,scikit-learn,n8n,PostgreSQL,Bootstrap,Git,REST APIs"|split:"," %}
-                    <span class="tag">{{ tool }}</span>
-                {% endfor %}
+                <span class="tag">Python</span>
+                <span class="tag">Django</span>
+                <span class="tag">LangChain</span>
+                <span class="tag tag-purple">OpenAI</span>
+                <span class="tag">scikit-learn</span>
+                <span class="tag tag-purple">n8n</span>
+                <span class="tag">Bootstrap</span>
+                <span class="tag tag-purple">Git</span>
+                <span class="tag">REST APIs</span>
             {% endfor %}
         </div>
     </div>

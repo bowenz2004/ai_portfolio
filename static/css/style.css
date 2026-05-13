@@ -332,7 +332,7 @@ body {
 .timeline-item::before {
     content: '';
     position: absolute;
-    left: -2.45rem;
+    left: -2.55rem;
     top: 0.4rem;
     width: 10px; height: 10px;
     border-radius: 50%;
