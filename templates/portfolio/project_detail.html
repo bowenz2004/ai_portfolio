@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ project.title }} | AI Portfolio{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <a href="{% url 'projects' %}" class="text-muted-custom" style="font-size:0.9rem;text-decoration:none;">
+            <i class="fas fa-arrow-left me-1"></i> Back to Projects
+        </a>
+        <p class="card-category mt-3">{{ project.get_category_display }}</p>
+        <h1 class="section-title">{{ project.title }}</h1>
+        <p class="section-desc">{{ project.summary }}</p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            {% if project.github_link %}
+                <a href="{{ project.github_link }}" target="_blank" class="btn-primary-custom" style="font-size:0.85rem;padding:0.5rem 1.25rem;">
+                    <i class="fab fa-github"></i> GitHub Repo
+                </a>
+            {% endif %}
+            {% if project.demo_link %}
+                <a href="{{ project.demo_link }}" target="_blank" class="btn-outline-custom" style="font-size:0.85rem;padding:0.5rem 1.25rem;">
+                    <i class="fas fa-external-link-alt"></i> Live Demo
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section style="padding-top:1rem;">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- Left column: main content -->
+            <div class="col-lg-8">
+
+                {% if project.image %}
+                <div class="mb-4">
+                    <img src="{{ project.image.url }}" alt="{{ project.title }}"
+                         style="width:100%;border-radius:12px;border:1px solid var(--border);max-height:420px;object-fit:cover;">
+                </div>
+                {% endif %}
+
+                {% if project.business_problem %}
+                <div class="detail-section">
+                    <h5><i class="fas fa-bullseye me-2"></i>Business Problem</h5>
+                    <p class="text-muted-custom" style="margin:0;font-size:0.95rem;">{{ project.business_problem }}</p>
+                </div>
+                {% endif %}
+
+                {% if project.description %}
+                <div class="detail-section">
+                    <h5><i class="fas fa-info-circle me-2"></i>Project Description</h5>
+                    <p class="text-muted-custom" style="margin:0;font-size:0.95rem;white-space:pre-line;">{{ project.description }}</p>
+                </div>
+                {% endif %}
+
+                {% if project.key_features %}
+                <div class="detail-section">
+                    <h5><i class="fas fa-star me-2"></i>Key Features</h5>
+                    <ul style="margin:0;padding-left:1.25rem;color:var(--text-muted);">
+                        {% for feature in project.get_features_list %}
+                            <li style="margin-bottom:0.4rem;font-size:0.95rem;">{{ feature }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if project.your_role %}
+                <div class="detail-section">
+                    <h5><i class="fas fa-user-check me-2"></i>Your Role / Contribution</h5>
+                    <p class="text-muted-custom" style="margin:0;font-size:0.95rem;">{{ project.your_role }}</p>
+                </div>
+                {% endif %}
+
+            </div>
+
+            <!-- Right column: sidebar -->
+            <div class="col-lg-4">
+
+                <div class="detail-section mb-4">
+                    <h5><i class="fas fa-tools me-2"></i>Tools Used</h5>
+                    <div class="mt-2">
+                        {% for tool in project.get_tools_list %}
+                            <span class="tag" style="margin-bottom:0.3rem;display:inline-block;">{{ tool }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                {% if project.challenges %}
+                <div class="detail-section mb-4">
+                    <h5><i class="fas fa-mountain me-2"></i>Biggest Challenge</h5>
+                    <p class="text-muted-custom" style="margin:0;font-size:0.9rem;line-height:1.7;">{{ project.challenges }}</p>
+                </div>
+                {% endif %}
+
+                {% if project.lessons_learned %}
+                <div class="detail-section mb-4">
+                    <h5><i class="fas fa-lightbulb me-2"></i>What I Learned</h5>
+                    <p class="text-muted-custom" style="margin:0;font-size:0.9rem;line-height:1.7;">{{ project.lessons_learned }}</p>
+                </div>
+                {% endif %}
+
+                {% if project.github_link or project.demo_link %}
+                <div class="detail-section">
+                    <h5><i class="fas fa-link me-2"></i>Links</h5>
+                    <div class="d-flex flex-column gap-2 mt-2">
+                        {% if project.github_link %}
+                        <a href="{{ project.github_link }}" target="_blank" class="btn-outline-custom" style="font-size:0.85rem;padding:0.5rem 1rem;justify-content:center;">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                        {% endif %}
+                        {% if project.demo_link %}
+                        <a href="{{ project.demo_link }}" target="_blank" class="btn-primary-custom" style="font-size:0.85rem;padding:0.5rem 1rem;justify-content:center;">
+                            <i class="fas fa-external-link-alt"></i> Live Demo
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+
+        <!-- Other Projects -->
+        {% if other_projects %}
+        <hr class="divider">
+        <div class="section-header">
+            <p class="section-label">More Work</p>
+            <h2 class="section-title" style="font-size:1.8rem;">Other <span class="gradient-text">Projects</span></h2>
+        </div>
+        <div class="row g-4">
+            {% for p in other_projects %}
+            <div class="col-md-4">
+                <div class="card-custom">
+                    <p class="card-category">{{ p.get_category_display }}</p>
+                    <h4 class="card-title-custom" style="font-size:1rem;">{{ p.title }}</h4>
+                    <p class="card-text-custom" style="font-size:0.85rem;">{{ p.summary|truncatechars:80 }}</p>
+                    <a href="{% url 'project_detail' p.pk %}" class="btn-outline-custom" style="font-size:0.8rem;padding:0.4rem 1rem;">
+                        View <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

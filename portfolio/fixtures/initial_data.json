@@ -1,0 +1,199 @@
+[
+  {
+    "model": "portfolio.project",
+    "pk": 1,
+    "fields": {
+      "title": "AI Chatbot Project",
+      "summary": "A conversational AI chatbot built with OpenAI's API that answers questions and holds multi-turn conversations.",
+      "description": "Built a fully functional chatbot using OpenAI's GPT API. The chatbot maintains conversation history, handles edge cases gracefully, and presents a clean chat interface.\n\nUsers can ask questions and receive context-aware responses powered by the OpenAI API.",
+      "category": "chatbot",
+      "tools_used": "Python, OpenAI API, Flask, HTML, CSS, JavaScript",
+      "key_features": "Multi-turn conversation memory\nCustom system prompt configuration\nClean web-based chat UI\nError handling for API failures",
+      "business_problem": "Many businesses need a 24/7 customer-facing AI assistant to handle FAQ-style questions without human intervention.",
+      "your_role": "Sole developer — designed the system prompt, built the Flask backend, integrated the OpenAI API, and created the frontend UI.",
+      "challenges": "Managing conversation history length to stay within token limits while preserving enough context for coherent responses.",
+      "lessons_learned": "Learned how to structure system prompts effectively, handle API rate limits, and think about user experience in conversational interfaces.",
+      "image": "",
+      "github_link": "https://github.com/yourusername/chatbot-project",
+      "demo_link": "",
+      "order": 1,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "portfolio.project",
+    "pk": 2,
+    "fields": {
+      "title": "n8n Agent Workflow",
+      "summary": "An automated multi-step AI agent workflow built in n8n that processes data and triggers intelligent actions.",
+      "description": "Designed and deployed an n8n automation workflow that uses AI decision-making nodes to process incoming data, call external APIs, and route results to different outputs based on logic.\n\nThe workflow demonstrates how AI can be embedded into no-code automation pipelines.",
+      "category": "agent",
+      "tools_used": "n8n, OpenAI API, Webhook, HTTP Request, JSON",
+      "key_features": "AI-powered decision branching\nWebhook trigger integration\nMulti-step data transformation\nAutomated notifications",
+      "business_problem": "Manual data processing and routing is time-consuming. This workflow automates repetitive business logic using AI to interpret and classify incoming data.",
+      "your_role": "Designed the entire workflow from trigger to output, including all AI nodes, conditional branches, and data transformations.",
+      "challenges": "Handling inconsistent input data formats and building reliable error branches so the workflow doesn't silently fail.",
+      "lessons_learned": "Gained hands-on experience with low-code automation and understanding how to embed AI reasoning into production workflows without writing a full backend.",
+      "image": "",
+      "github_link": "",
+      "demo_link": "",
+      "order": 2,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "portfolio.project",
+    "pk": 3,
+    "fields": {
+      "title": "LangChain Agent Project",
+      "summary": "A LangChain-powered AI agent with tool-use capabilities, memory, and the ability to perform multi-step reasoning.",
+      "description": "Built an AI agent using LangChain that can use multiple tools — including web search and custom Python functions — to complete complex, multi-step tasks.\n\nThe agent maintains conversation memory and can decide which tools to call based on user intent.",
+      "category": "langchain",
+      "tools_used": "Python, LangChain, OpenAI, FAISS, dotenv",
+      "key_features": "Tool-calling agent with custom tools\nConversation memory with buffer\nVector store integration with FAISS\nStructured output parsing",
+      "business_problem": "Standard chatbots can only respond with text. Businesses need AI agents that can take actions — searching databases, calling APIs, and completing tasks autonomously.",
+      "your_role": "Designed the agent architecture, wrote custom tools, implemented memory, and tested multi-step reasoning chains.",
+      "challenges": "Getting the agent to reliably choose the right tool in ambiguous situations, and preventing it from hallucinating tool arguments.",
+      "lessons_learned": "Deep understanding of the ReAct agent pattern, how tool schemas shape model behavior, and the importance of clear tool descriptions.",
+      "image": "",
+      "github_link": "https://github.com/yourusername/langchain-agent",
+      "demo_link": "",
+      "order": 3,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "portfolio.project",
+    "pk": 4,
+    "fields": {
+      "title": "Google AI Studio Media Project",
+      "summary": "A multimodal AI project using Google AI Studio to analyze, caption, and generate insights from images and video content.",
+      "description": "Used Google AI Studio's Gemini model to build a media analysis tool capable of describing images, extracting information from screenshots, and generating structured summaries of visual content.\n\nThe project demonstrates practical use of multimodal AI beyond text-only interactions.",
+      "category": "media",
+      "tools_used": "Google AI Studio, Gemini API, Python, Streamlit",
+      "key_features": "Image description and analysis\nText extraction from screenshots\nMultimodal prompt engineering\nStructured JSON output from visual input",
+      "business_problem": "Content teams spend hours manually reviewing and tagging media. This tool automates media analysis, making it faster to categorize and describe visual assets at scale.",
+      "your_role": "Designed the multimodal prompts, built the Streamlit frontend, and integrated the Gemini API for visual reasoning.",
+      "challenges": "Crafting prompts that consistently extract structured information from varied image types — diagrams, screenshots, and photos all required different prompt strategies.",
+      "lessons_learned": "Learned how multimodal models process visual context differently from text, and how to engineer prompts that leverage visual grounding effectively.",
+      "image": "",
+      "github_link": "https://github.com/yourusername/media-ai-project",
+      "demo_link": "",
+      "order": 4,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "portfolio.project",
+    "pk": 5,
+    "fields": {
+      "title": "Machine Learning Project (scikit-learn)",
+      "summary": "A supervised machine learning model trained with scikit-learn to classify or predict outcomes from a real-world dataset.",
+      "description": "Completed an end-to-end machine learning project: data cleaning, exploratory analysis, feature engineering, model training, evaluation, and interpretation.\n\nTrained and compared multiple classifiers/regressors to find the best-performing model for the problem.",
+      "category": "ml",
+      "tools_used": "Python, scikit-learn, pandas, NumPy, Matplotlib, Seaborn, Jupyter",
+      "key_features": "Full EDA with visualizations\nFeature engineering and selection\nModel comparison (Random Forest, Logistic Regression, etc.)\nConfusion matrix and classification report",
+      "business_problem": "Predicting [your target variable] manually is slow and error-prone. This model automates the prediction with measurable accuracy, providing data-driven decision support.",
+      "your_role": "Solo data scientist — sourced and cleaned the dataset, engineered features, trained and tuned models, and interpreted the results.",
+      "challenges": "Dealing with class imbalance in the dataset and choosing the right evaluation metric beyond simple accuracy.",
+      "lessons_learned": "Learned the full ML workflow from raw data to evaluation, including the importance of cross-validation and avoiding data leakage.",
+      "image": "",
+      "github_link": "https://github.com/yourusername/ml-project",
+      "demo_link": "",
+      "order": 5,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "portfolio.project",
+    "pk": 6,
+    "fields": {
+      "title": "Campus SkillSwap Django App",
+      "summary": "A full-stack Django web app that connects students who want to trade skills — teach what you know, learn what you don't.",
+      "description": "Built a full-stack Django application where students can list skills they offer and skills they want to learn, browse other students' listings, and connect for skill exchanges.\n\nIncludes user authentication, a Django ORM-backed database, and a clean Bootstrap UI.",
+      "category": "web",
+      "tools_used": "Django, Python, SQLite, Bootstrap, HTML, CSS, JavaScript",
+      "key_features": "User authentication (register/login/logout)\nSkill listing creation and browsing\nDjango model relationships\nAdmin panel for content management\nResponsive Bootstrap UI",
+      "business_problem": "Students have valuable skills that others on campus want to learn, but there's no easy way to find and connect with peers for informal skill exchanges.",
+      "your_role": "Full-stack developer — designed the data models, built views and templates, implemented authentication, and deployed the app.",
+      "challenges": "Structuring Django models to efficiently query skill matches and building a UI that makes browsing listings intuitive.",
+      "lessons_learned": "Gained full-stack Django experience: models, views, templates, forms, authentication, and the Django admin. Learned how to think about user experience and data architecture together.",
+      "image": "",
+      "github_link": "https://github.com/yourusername/campus-skillswap",
+      "demo_link": "",
+      "order": 6,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 1,
+    "fields": { "name": "Python", "category": "language", "proficiency": 85, "order": 1 }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 2,
+    "fields": { "name": "JavaScript", "category": "language", "proficiency": 65, "order": 2 }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 3,
+    "fields": { "name": "HTML / CSS", "category": "language", "proficiency": 80, "order": 3 }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 4,
+    "fields": { "name": "Django", "category": "framework", "proficiency": 80, "order": 1 }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 5,
+    "fields": { "name": "Bootstrap", "category": "framework", "proficiency": 80, "order": 2 }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 6,
+    "fields": { "name": "LangChain", "category": "framework", "proficiency": 75, "order": 3 }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 7,
+    "fields": { "name": "scikit-learn", "category": "framework", "proficiency": 70, "order": 4 }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 8,
+    "fields": { "name": "OpenAI API", "category": "ai", "proficiency": 85, "order": 1 }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 9,
+    "fields": { "name": "Google Gemini API", "category": "ai", "proficiency": 75, "order": 2 }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 10,
+    "fields": { "name": "n8n Automation", "category": "ai", "proficiency": 70, "order": 3 }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 11,
+    "fields": { "name": "Prompt Engineering", "category": "ai", "proficiency": 85, "order": 4 }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 12,
+    "fields": { "name": "SQLite", "category": "database", "proficiency": 75, "order": 1 }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 13,
+    "fields": { "name": "Git / GitHub", "category": "devops", "proficiency": 80, "order": 1 }
+  }
+]

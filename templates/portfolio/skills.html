@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}Skills | AI Portfolio{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <p class="section-label">Technical Abilities</p>
+        <h1 class="section-title">My <span class="gradient-text">Skills</span></h1>
+        <p class="section-desc">Tools and technologies I've worked with across AI, machine learning, and web development.</p>
+    </div>
+</section>
+
+<section class="skills-section" style="padding-top:1rem;">
+    <div class="container">
+
+        {% if skill_categories %}
+            {% for category, skill_list in skill_categories.items %}
+            <div class="mb-5">
+                <h3 style="font-family:'Space Mono',monospace;font-size:0.85rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;">
+                    {{ category }}
+                </h3>
+                <div class="row g-3">
+                    {% for skill in skill_list %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="detail-section" style="padding:1.25rem 1.5rem;">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span style="font-weight:600;font-size:0.95rem;">{{ skill.name }}</span>
+                                <span style="font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--accent);">{{ skill.proficiency }}%</span>
+                            </div>
+                            <div class="skill-bar-bg">
+                                <div class="skill-bar-fill" data-width="{{ skill.proficiency }}" style="width:0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+
+        {% else %}
+            <!-- Default display when no skills are in database yet -->
+            {% with ai_skills="Python,OpenAI API,LangChain,scikit-learn,Hugging Face,Prompt Engineering,n8n,Google AI Studio" %}
+            <div class="mb-5">
+                <h3 style="font-family:'Space Mono',monospace;font-size:0.85rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;">AI / ML Tools</h3>
+                <div class="row g-3">
+                    {% for name in "Python,OpenAI API,LangChain,scikit-learn,Hugging Face,n8n,Google AI Studio,Prompt Engineering"|split:"," %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="detail-section" style="padding:1.25rem 1.5rem;">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span style="font-weight:600;font-size:0.95rem;">{{ name }}</span>
+                                <span style="font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--accent);">—</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endwith %}
+
+            <div class="mb-5">
+                <h3 style="font-family:'Space Mono',monospace;font-size:0.85rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;">Frameworks & Web</h3>
+                <div class="row g-3">
+                    {% for name in "Django,Bootstrap,HTML/CSS,REST APIs,SQLite,PostgreSQL"|split:"," %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="detail-section" style="padding:1.25rem 1.5rem;">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span style="font-weight:600;font-size:0.95rem;">{{ name }}</span>
+                                <span style="font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--accent);">—</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <p class="text-muted-custom text-center" style="font-size:0.9rem;">
+                <i class="fas fa-info-circle me-1"></i>
+                Add your skills with proficiency ratings via the <a href="/admin/portfolio/skill/add/" style="color:var(--accent);">admin panel</a>.
+            </p>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

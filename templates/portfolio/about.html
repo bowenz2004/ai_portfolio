@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}About | AI Portfolio{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <p class="section-label">Get to Know Me</p>
+        <h1 class="section-title">About <span class="gradient-text">Me</span></h1>
+    </div>
+</section>
+
+<section style="padding-top:1rem">
+    <div class="container">
+        <div class="row g-5 align-items-start">
+            <div class="col-lg-5">
+                <div class="detail-section">
+                    <div style="width:120px;height:120px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:3rem;color:white;margin-bottom:1.5rem;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h2 class="section-title" style="font-size:1.8rem;">Your Name</h2>
+                    <p class="text-accent" style="font-family:'Space Mono',monospace;font-size:0.85rem;">AI & ML Developer</p>
+                    <p class="text-muted-custom mt-3" style="font-size:0.95rem;line-height:1.8;">
+                        Replace this with your personal bio. Talk about your background, your passion for AI,
+                        and what drives you to build intelligent systems.
+                    </p>
+                    <hr class="divider" style="margin:1.5rem 0;">
+                    <div class="d-flex flex-column gap-2">
+                        <div style="display:flex;align-items:center;gap:0.75rem;color:var(--text-muted);font-size:0.9rem;">
+                            <i class="fas fa-map-marker-alt text-accent"></i> Your City, State
+                        </div>
+                        <div style="display:flex;align-items:center;gap:0.75rem;color:var(--text-muted);font-size:0.9rem;">
+                            <i class="fas fa-envelope text-accent"></i> your@email.com
+                        </div>
+                        <div style="display:flex;align-items:center;gap:0.75rem;color:var(--text-muted);font-size:0.9rem;">
+                            <i class="fab fa-github text-accent"></i> github.com/yourusername
+                        </div>
+                        <div style="display:flex;align-items:center;gap:0.75rem;color:var(--text-muted);font-size:0.9rem;">
+                            <i class="fab fa-linkedin text-accent"></i> linkedin.com/in/yourusername
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="detail-section mb-4">
+                    <h5>My Journey</h5>
+                    <p class="text-muted-custom" style="font-size:0.95rem;">
+                        Write about how you got into AI/ML, what courses or experience you've had,
+                        and where you're headed. This is your story — make it compelling for interviewers.
+                    </p>
+                </div>
+
+                <div class="detail-section mb-4">
+                    <h5>What I Build</h5>
+                    <div class="row g-3 mt-1">
+                        <div class="col-sm-6">
+                            <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+                                <i class="fas fa-robot text-accent mt-1"></i>
+                                <div>
+                                    <strong style="font-size:0.95rem;">AI Chatbots</strong>
+                                    <p class="text-muted-custom" style="font-size:0.85rem;margin:0;">Conversational AI with OpenAI APIs</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+                                <i class="fas fa-link text-accent mt-1"></i>
+                                <div>
+                                    <strong style="font-size:0.95rem;">LangChain Agents</strong>
+                                    <p class="text-muted-custom" style="font-size:0.85rem;margin:0;">Tool-using agents with memory</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+                                <i class="fas fa-brain text-accent mt-1"></i>
+                                <div>
+                                    <strong style="font-size:0.95rem;">ML Models</strong>
+                                    <p class="text-muted-custom" style="font-size:0.85rem;margin:0;">scikit-learn classification & regression</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+                                <i class="fas fa-globe text-accent mt-1"></i>
+                                <div>
+                                    <strong style="font-size:0.95rem;">Django Apps</strong>
+                                    <p class="text-muted-custom" style="font-size:0.85rem;margin:0;">Full-stack web applications</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {% if experiences %}
+                <div class="detail-section">
+                    <h5>Experience</h5>
+                    <div class="timeline mt-3">
+                        {% for exp in experiences %}
+                        <div class="timeline-item">
+                            <p class="timeline-date">
+                                {{ exp.start_date|date:"M Y" }} — {% if exp.is_current %}Present{% else %}{{ exp.end_date|date:"M Y" }}{% endif %}
+                            </p>
+                            <h6 style="font-weight:700;margin-bottom:0.15rem;">{{ exp.title }}</h6>
+                            <p class="text-accent" style="font-size:0.85rem;margin-bottom:0.5rem;">{{ exp.company }}</p>
+                            <p class="text-muted-custom" style="font-size:0.9rem;">{{ exp.description }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
